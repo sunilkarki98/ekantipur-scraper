@@ -1,0 +1,131 @@
+prompt i used:
+
+first prompt:
+
+Create a **Python script `scraper.py` using Playwright (async API)** to scrape content from **https://ekantipur.com**.
+
+## Entertainment News Scraper
+
+Scrape **5 latest posts** from: https://ekantipur.com/entertainment
+
+Selectors:
+
+* Article Block: `.category`
+* Title: `h2` inside `.category`
+* Image URL: `.category-image img`
+* Author: `.author-name`
+* Category: `"मनोरञ्जन"`
+
+Extract the following fields:
+
+* `title`
+* `image_url`
+* `author`
+* `category`
+* `source_url` (use article link if available)
+
+---
+
+## Cartoon of the Day Scraper
+
+Scrape from: https://ekantipur.com/cartoon
+
+Selectors:
+
+* Cartoon Wrapper: `.cartoon-wrapper`
+* Title: `img` (use `alt` attribute if available)
+* Image URL: `img`
+* Author / Description: `.cartoon-description`
+
+### Text Cleaning Rule
+
+Cartoon descriptions appear like:
+
+`गजब छ बा! - अविन`
+
+Processing rules:
+
+* Remove `"गजब छ बा!"`
+* Remove `"-"`
+* Keep only `"अविन"` as the author
+* Trim whitespace
+
+Extract fields:
+
+* `title`
+* `image_url`
+* `author`
+* `category = "cartoon"`
+* `source_url`
+
+---
+
+## Script Requirements
+
+The script must:
+
+* Use **Playwright async API**
+* Launch **Chromium in headless mode**
+* Wait for selectors before scraping
+* Use safe extraction with `query_selector`
+* Handle missing elements gracefully
+* Return results as a **list of dictionaries**
+* Print the output as **formatted JSON**
+
+Libraries to use:
+
+* `playwright.async_api`
+* `asyncio`
+* `json`
+
+---
+
+## Execution Requirement
+
+The script must run successfully with:
+
+`uv run python scraper.py`
+
+Include an entry point:
+
+```
+if __name__ == "__main__":
+    import asyncio
+    asyncio.run(main())
+```
+
+Ensure:
+
+* Browser closes properly
+* No manual configuration required
+* Script runs without errors
+
+---
+
+## Expected Output Example
+
+```
+[
+  {
+    "title": "Entertainment news title",
+    "image_url": "https://...",
+    "author": "Author Name",
+    "category": "मनोरञ्जन",
+    "source_url": "https://ekantipur.com/entertainment"
+  },
+  {
+    "title": "Cartoon title",
+    "image_url": "https://...",
+    "author": "अविन",
+    "category": "cartoon",
+    "source_url": "https://ekantipur.com/cartoon"
+  }
+]
+
+
+second prompt:
+scrape result shall must stored in output.json
+
+3rd prompt: some url for images were missing as they are lazy loaded.
+Extract the image URL from an <img> element by checking src first, then fallback to data-src, data-lazy-src, data-original, or srcset attributes to handle lazy-loaded images.
+
